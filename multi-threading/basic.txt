@@ -1,0 +1,19 @@
+thread is small unit of process
+it has states
+new - jab vo bnta hai
+runnable - jab hum thread.start() likhte lekin cpu wait krra execute krne
+            se pehle
+running - running state mai
+blocked/waiting - thread dependent
+terminated - finished
+
+java mai runnable aur running ek hi rehta
+
+t.join() jisme likha hoga say A mtlb A t ke khatm hone pr hi terminate hoga
+
+runnable vs thread
+class agar already extend krri tb runnable krte
+
+
+
+https://youtu.be/4aYvLz4E1Ts?t=3484
