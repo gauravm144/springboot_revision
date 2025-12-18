@@ -1,0 +1,74 @@
+public class Counter {
+    int count;
+    public Counter(){
+        count=0;
+    }
+    public void increment(){
+        count++;
+    }
+    public int getCount(){
+        return count;
+    }
+}
+
+public class MyThread extends Thread{
+
+    Counter counter;
+    public MyThread(Counter counter){
+        this.counter=counter;
+    }
+    @Override
+    public void run() {
+        for(int i=0;i<1000;i++){
+            counter.increment();
+        }
+    }
+}
+
+public class Test {
+public static void main(String[] args) {
+    Counter counter=new Counter();
+    MyThread t1=new MyThread(counter);
+    MyThread t2=new MyThread(counter);
+    t1.start();
+    t2.start();
+    try {
+        t1.join();
+        t2.join();
+    } catch (InterruptedException e) {
+    }
+    System.out.println(counter.getCount());
+}
+}
+
+here we are supposed to get 2000 but we get the values 1678 or 1876 or any 
+due to parallel execution at some point using the same thing and increment
+read same value
+same object shared between multiple threads
+example t1 - 67
+        t2 - 67
+        increment 68
+like this there can be multiple scenerios 
+
+isko kaise solve kren
+humko make sure krna hai ki increment method ko ek baar mai ek hi thread execute kre to humko
+syncronization use krna hoga
+
+ public synchronized void increment(){
+        count++;
+    }
+
+
+we can also use this way
+    public  void increment(){
+        synchronized(this){
+            count++;
+        }
+    }
+this means ek instance pr jaise Counter ka counter object sb use krre
+to agar koi usse krra aur dusra thread try kre to block kro if free then allow kro
+
+JHA PR synchronized use krte to usko critical section krte hai aur isko mutual exclusion bolte hai
+
+aur agar use nhi krte to bolte hai Race condition
+
